@@ -14,6 +14,7 @@ FinOpsFlow is a cloud financial operations management project designed to help m
 - Member 1
 - Member 2
 - Member 3
+- member 4
 
 ## Technologies
 To be updated during project development.
