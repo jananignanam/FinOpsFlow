@@ -1,14 +1,9 @@
-# Cloud Billing Pipeline
+# FinOpsFlow - Cloud Billing Pipeline
 
-AWS aur Azure ka alag-alag billing data ek jagah laake saaf karke analysis karne wala project.
-
-## Kya karta hai ye project?
-1.  *Generate Data:* AWS (CUR) aur Azure ka 2000 rows ka fake billing data banata hai.
-2.  *Normalize:* Dono ka alag-alag naam (BlendedCost / Cost) ek jaisa cost karta hai.
-3.  *Analyze:* Cloud-wise, Service-wise total cost nikalta hai.
-4.  *Dashboard:* Cost ka Bar Graph banata hai.
+A Python pipeline to collect, normalize, and analyze multi-cloud billing data from AWS and Azure.
 
 ## Project Structure
+
 cloud_billing_pipeline/
 ├── data/
 │   ├── raw/ - aws_cur.csv, azure_billing.csv
@@ -20,10 +15,17 @@ cloud_billing_pipeline/
 │   └── dashboard.py
 └── README.md
 
-## Kaise Chalayein?
-```bash
+## How to Run?
+
 py -m pip install pandas matplotlib
 py src/generate_mock_data.py
 py src/normalize_data.py
 py src/analyze_data.py
 py src/dashboard.py
+
+## Results
+
+- Total Cloud Spend: $65,141.92
+- AWS: $34,124.45
+- Azure: $31,017.47
+- Top Service: EC2
