@@ -9,6 +9,7 @@ A project that collects billing data from AWS and Azure, cleans it, brings it in
 4.  **Dashboard:** Creates a Bar Graph of cost to easily compare AWS vs Azure and top services.
 
 ## Project Structure
+```
 cloud_billing_pipeline/
 ├── data/
 │   ├── raw/ - aws_cur.csv, azure_billing.csv (Original raw files)
@@ -19,6 +20,7 @@ cloud_billing_pipeline/
 │   ├── analyze_data.py - Analyzes total cost
 │   └── dashboard.py - Creates cost graphs
 └── README.md
+```
 
 ## How to Run?
 ```bash
