@@ -3,5 +3,10 @@
 __pycache__/
 *.py[cod]
 
-# Generated local DuckDB files
-data/*.duckdb*
+# dbt artifacts
+dbt_week2/target/
+dbt_week2/logs/
+dbt_week2/dbt_packages/
+
+# Generated data & DuckDB files
+data/

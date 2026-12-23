@@ -1,13 +1,16 @@
-# FinOpsFlow — Week 1: Billing Ingestion & DuckDB OLAP Setup
+# FinOpsFlow — Week 2: FOCUS 1.0 Normalization & dbt Data Transformation
 
-Week 1 milestone for **FinOpsFlow: Cloud Cost Intelligence & Unit Economics Engine**.
+Week 2 milestone for **FinOpsFlow: Cloud Cost Intelligence & Unit Economics Engine**.
 
-## Objectives
-1. **Billing Ingestion (`src/ingest_billing.py`)**:
-   - Generates and ingests obfuscated mock **AWS Cost & Usage Report (CUR)** and **Azure Enterprise Agreement (EA)** datasets into ZSTD-compressed local Apache Parquet files (`data/raw/aws_cur_billing.parquet` and `data/raw/azure_ea_billing.parquet`).
-   - Account IDs, subscription IDs, and line-item IDs are obfuscated/hashed (`999900001111`, `ea-99887766`, MD5 `identity/LineItemId`).
-2. **OLAP Setup (`src/olap_setup.py`)**:
-   - Spins up a local **DuckDB** columnar database (`data/week1_olap.duckdb`) optimized for analytical aggregations on millions of rows via zero-copy `read_parquet(...)`, physical pre-sorting for min/max columnar zonemap pruning, and multi-threaded vectorized execution.
+## Objectives Covered
+1. **FOCUS 1.0 Standardization Engine (`src/focus_schema.py`, `src/focus_mapper.py`)**:
+   - Enforces the strict FinOps Foundation **FOCUS 1.0** 42-column Apache Arrow schema.
+   - Maps proprietary **AWS CUR** (`lineItem/UnblendedCost`, `savingsPlan/SavingsPlanEffectiveCost`, `product/servicecode`, `resourceTags/user:*`) and **Azure EA** (`CostInBillingCurrency`, `CostInUsd`, `MeterCategory`, JSON `Tags`) into unified `EffectiveCost`, `BilledCost`, `ListCost`, `ServiceCategory`, and canonical `Tags`.
+2. **Normalization Audit (`src/focus_audit.py`)**:
+   - Proves an AWS EC2 record and an Azure Virtual Machines record normalize identically to the 42-column FOCUS 1.0 format and semantics.
+3. **dbt + DuckDB Transformation (`dbt_week2/`)**:
+   - Loads unified FOCUS 1.0 Parquet into local DuckDB (`data/week2_focus.duckdb`).
+   - Runs `dbt` models (`stg_focus_billing` -> `fct_daily_cloud_spend`) to aggregate unified cloud spend by **Day, Account, Provider, Business Unit, and ServiceCategory**, validated with `dbt test`.
 
 ## Quick Start
 
@@ -16,6 +19,5 @@ python -m venv .venv
 # Windows: .venv\Scripts\activate  |  Linux/macOS: source .venv/bin/activate
 pip install -r requirements.txt
 
-# Run Week 1 ingestion + DuckDB OLAP setup + 2,000,000-row aggregation check
-python run_week1.py --scale-rows 2000000
+python run_week2.py
 ```
