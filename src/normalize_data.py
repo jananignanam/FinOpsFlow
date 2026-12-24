@@ -1,6 +1,6 @@
 import pandas as pd
 
-# AWS ko padho aur naam ek jaisa karo
+# Study AWS and make the names consistent.
 aws = pd.read_csv("data/raw/aws_cur.csv")
 aws = aws.rename(columns={
     "UsageDate": "date",
@@ -11,7 +11,7 @@ aws = aws.rename(columns={
 aws["cloud"] = "AWS"
 aws["region"] = aws["region"].fillna("unknown")
 
-# Azure ko padho aur naam ek jaisa karo
+# Read the Azure [documentation/content] and ensure the names are consistent.
 azure = pd.read_csv("data/raw/azure_billing.csv")
 azure = azure.rename(columns={
     "UsageDate": "date",
@@ -22,9 +22,11 @@ azure = azure.rename(columns={
 azure["cloud"] = "Azure"
 azure["region"] = azure["region"].fillna("unknown")
 
-# Dono ko jodo
+# Add the two together.
 final = pd.concat([aws, azure])
 final.to_csv("data/processed/unified_billing.csv", index=False)
+final.to_parquet("data/processed/unified_billing.parquet", index=False)
+print("Parquet file saved!")
 
-print(f"Ho gaya! Total rows: {len(final)}")
+print(f"done! Total rows: {len(final)}")
 print(final.head())
