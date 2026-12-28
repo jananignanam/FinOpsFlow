@@ -1,4 +1,5 @@
 import pandas as pd
+import duckdb
 
 # Study AWS and make the names consistent.
 aws = pd.read_csv("data/raw/aws_cur.csv")
@@ -25,8 +26,6 @@ azure["region"] = azure["region"].fillna("unknown")
 # Add the two together.
 final = pd.concat([aws, azure])
 final.to_csv("data/processed/unified_billing.csv", index=False)
-final.to_parquet("data/processed/unified_billing.parquet", index=False)
+duckdb.sql("COPY (SELECT * FROM 'data/processed/unified_billing.csv') TO 'data/processed/unified_billing.parquet' (FORMAT PARQUET)")
 print("Parquet file saved!")
-
-print(f"done! Total rows: {len(final)}")
 print(final.head())
