@@ -1,1 +1,1 @@
-"""FinOpsFlow Week 1: Billing Ingestion & DuckDB OLAP Setup."""
+"""Week 3 FastAPI Dashboard Backend."""
